@@ -1,0 +1,13 @@
+Tested on Linux with Mono and Xvfb. The release targets Microsoft .NET Framework
+4.8 reference assemblies and uses NSIS 3.11. Build.cmd requires Windows with
+the .NET Framework compiler and NSIS installed. The end user needs neither
+the compiler nor NSIS. Build from the extracted directory.
+
+Tests.cs uses saved October 2026 AlAdhan samples for Abu Dhabi by city and
+coordinates. Use a disposable working directory containing sdk/test.json
+and sdk/city.json. Compile Tests.cs with app/*.cs and the references in
+Build.cmd, with /main:Tests /target:exe /out:sdk/test.exe. Run from the
+source root. The smoke test opens settings and captures the test window
+to sdk/*.png. Keep it unobscured. It skips the tray, startup and real lock.
+137 automated checks passed. The setup payload matched the EXE byte-for-byte.
+Windows-specific verification is listed in README.txt.
